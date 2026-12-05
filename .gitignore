@@ -18,7 +18,7 @@ db.sqlite3
 
 # === 追加のおすすめ ===
 # 静的ファイルの集約先
-staticfiles/
+static/admin
 
 # ユーザーアップロードのメディアファイル
 media/
