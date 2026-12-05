@@ -52,11 +52,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'accounts',  #20261117 shogo add
     'blog',      #20260525 shogo add
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # 静的ファイルの読み込み対応
+    'whitenoise.middleware.WhiteNoiseMiddleware',              #20261106 shogo add
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -70,7 +73,8 @@ ROOT_URLCONF = 'murakami_shikibu_nikki.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        #'DIRS': [],                        #20261022 shogo del
+        'DIRS': [BASE_DIR / 'templates'],   #20261022 shogo add
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -135,7 +139,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tokyo'
 
 USE_I18N = True
 
@@ -145,4 +149,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = 'static/'                         #20261106 shogo del
+
+# Dockerのコンテナでアプリを起動した際に静的ファイルの読み込みを正しく行う対応
+# STATIC_URL = os.path.join(BASE_DIR, 'static/')   #20261106 shogo add
+STATIC_ROOT = os.path.join(BASE_DIR, 'static/')  #20261106 shogo add
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# ログイン後の遷移ページを定数に設定しておく。
+LOGIN_REDIRECT_URL = 'index'
+
+LOGOUT_REDIRECT_URL = 'index'
+
+AUTH_USER_MODEL = 'accounts.CustomUser'

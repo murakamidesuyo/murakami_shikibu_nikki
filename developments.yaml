@@ -9,6 +9,7 @@ services:
      - "5432:5432"
    volumes:
      - postgres_data:/var/lib/postgresql/data
+     - ./postgres/init:/docker-entrypoint-initdb.d
    env_file:
      - .env
  
@@ -19,6 +20,7 @@ services:
      - "8000:8000"
    volumes:
      - .:/murakami_shikibu_nikki # ← 👈 ここを追加すると、コード変更が即時反映されます！
+     - './web:/code'             # 静的ファイル反映用の処理
    depends_on:
      - db
    environment:
@@ -28,9 +30,9 @@ services:
      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
      DATABASE_ENGINE: ${DATABASE_ENGINE}
      DATABASE_NAME: ${DATABASE_NAME}
-     DATABASE_USERNAME: ${DATABASE_USERNAME}
+     DATABASE_USERNAME: ${APP_USERNAME}
  
-     DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+     DATABASE_PASSWORD: ${APP_PASSWORD}
      DATABASE_HOST: ${DATABASE_HOST}
      DATABASE_PORT: ${DATABASE_PORT}
    env_file:

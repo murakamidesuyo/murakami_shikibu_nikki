@@ -15,12 +15,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from django.conf.urls import include   #20260525 shogo add
 from django.views.generic import RedirectView    #20260813 shogo add
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('accounts/', include('accounts.urls')),    #20261116 shogo add
+    path('blog/', include('blog.urls')),    #20261022 shogo add
     path('', include('blog.urls')),    #20260525 shogo add
     # # 存在しないURLに来たら '/' にリダイレクトする
     # path('<path:subpath>', RedirectView.as_view(url='/', permanent=False)),    #20260813 shogo add
